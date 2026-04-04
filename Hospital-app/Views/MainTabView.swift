@@ -24,7 +24,7 @@ struct MainTabView: View {
                 }
                 .tag(2)
 
-            PatientProgressView()
+            PatientProgressView(selectedTab: $selectedTab)
                 .tabItem {
                     Label("Mi Salud", systemImage: "heart.fill")
                 }

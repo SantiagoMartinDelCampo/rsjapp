@@ -49,6 +49,8 @@
 		F754C64857A82B1858B56709 /* ServicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F8FAAC49DBB1ACC6883A15C /* ServicesView.swift */; };
 		F8D050D6F58C965FD4AF6DC2 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9AF2C895C4343E1A53E7400 /* AuthViewModel.swift */; };
 		FDCEE05620731CA5C5794D00 /* PersistenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 550E913C87793385447AA135 /* PersistenceModels.swift */; };
+		C3D4E5F6A7B8C9D0E1F2A3B4 /* PrivacyNoticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6A7B8C9D0E1F2 /* PrivacyNoticeView.swift */; };
+		D4E5F6A7B8C9D0E1F2A3B4C5 /* TermsConditionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6A7B8C9D0E1F2A3 /* TermsConditionsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -96,6 +98,8 @@
 		F4919D1E36DAF28AAEEB7E1D /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		FAE94F858DF374172622D246 /* Color+Hospital.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hospital.swift"; sourceTree = "<group>"; };
 		FB7292C2FF24CC4A886B03C2 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6A7B8C9D0E1F2 /* PrivacyNoticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyNoticeView.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6A7B8C9D0E1F2A3 /* TermsConditionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsConditionsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -174,6 +178,8 @@
 				86C49A991870E81D266A47CE /* InsuranceView.swift */,
 				E3F77BB7EA574DCB67B963DC /* LocationsView.swift */,
 				735433BF7FE6CEACFE659AAC /* MoreView.swift */,
+				A1B2C3D4E5F6A7B8C9D0E1F2 /* PrivacyNoticeView.swift */,
+				B2C3D4E5F6A7B8C9D0E1F2A3 /* TermsConditionsView.swift */,
 			);
 			path = More;
 			sourceTree = "<group>";
@@ -404,6 +410,8 @@
 				37E0E2ADD5FFFFFB04F38CCF /* ServicesViewModel.swift in Sources */,
 				47FFE2C30EB58FFCAED16B7E /* StatusBadge.swift in Sources */,
 				802394D6A32ACEE9BF25EBEA /* Theme.swift in Sources */,
+				C3D4E5F6A7B8C9D0E1F2A3B4 /* PrivacyNoticeView.swift in Sources */,
+				D4E5F6A7B8C9D0E1F2A3B4C5 /* TermsConditionsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -415,8 +423,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_IDENTITY = "-";
 				INFOPLIST_FILE = "Hospital-app/App/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Hospital Real San José";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -427,7 +437,7 @@
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.realsanjose.hospital-app";
-				PRODUCT_NAME = "Hospital Real San José";
+				PRODUCT_NAME = "Hospital RSJ";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -438,8 +448,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_IDENTITY = "-";
 				INFOPLIST_FILE = "Hospital-app/App/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Hospital Real San José";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -450,7 +462,7 @@
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.realsanjose.hospital-app";
-				PRODUCT_NAME = "Hospital Real San José";
+				PRODUCT_NAME = "Hospital RSJ";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -490,7 +502,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -510,7 +522,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -556,7 +568,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -570,7 +582,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

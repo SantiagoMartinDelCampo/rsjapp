@@ -116,7 +116,7 @@ struct MoreView: View {
                     .font(.body)
                     .foregroundStyle(Theme.textPrimary)
                 Spacer()
-                Text("1.0.0")
+                Text("1.1.0")
                     .font(.body)
                     .foregroundStyle(Theme.textSecondary)
             }
@@ -129,7 +129,7 @@ struct MoreView: View {
     private var legalSection: some View {
         Section("Legal") {
             NavigationLink {
-                PlaceholderLegalView(title: "Aviso de Privacidad")
+                PrivacyNoticeView()
             } label: {
                 Text("Aviso de Privacidad")
                     .font(.body)
@@ -137,38 +137,13 @@ struct MoreView: View {
             }
 
             NavigationLink {
-                PlaceholderLegalView(title: "Términos y Condiciones")
+                TermsConditionsView()
             } label: {
                 Text("Términos y Condiciones")
                     .font(.body)
                     .frame(minHeight: 44)
             }
         }
-    }
-}
-
-// MARK: - Placeholder Legal View
-
-private struct PlaceholderLegalView: View {
-    let title: String
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.spacingLarge) {
-                Image(systemName: "doc.text")
-                    .font(.system(size: 48))
-                    .foregroundStyle(Theme.textSecondary.opacity(0.5))
-                    .accessibilityHidden(true)
-
-                Text("Contenido próximamente disponible.")
-                    .font(.body)
-                    .foregroundStyle(Theme.textSecondary)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.top, 80)
-        }
-        .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

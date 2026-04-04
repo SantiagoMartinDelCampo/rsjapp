@@ -11,9 +11,9 @@ struct LoginView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.spacing.xlarge) {
+            VStack(spacing: Theme.spacingXLarge) {
                 logoSection
-                    .padding(.top, Theme.spacing.xlarge)
+                    .padding(.top, Theme.spacingXLarge)
 
                 if viewModel.showRegister {
                     registerForm
@@ -21,8 +21,8 @@ struct LoginView: View {
                     loginForm
                 }
             }
-            .padding(.horizontal, Theme.spacing.medium)
-            .padding(.bottom, Theme.spacing.xlarge)
+            .padding(.horizontal, Theme.spacingMedium)
+            .padding(.bottom, Theme.spacingXLarge)
         }
         .background(Color(.systemGroupedBackground))
     }
@@ -30,13 +30,13 @@ struct LoginView: View {
     // MARK: - Logo
 
     private var logoSection: some View {
-        VStack(spacing: Theme.spacing.medium) {
+        VStack(spacing: Theme.spacingMedium) {
             Image(systemName: "cross.fill")
                 .font(.system(size: 36))
                 .foregroundStyle(.white)
                 .frame(width: 76, height: 76)
                 .background(Theme.navy)
-                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.xlarge))
+                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusXLarge))
 
             Text("Hospital Real San José")
                 .font(.title.bold())
@@ -52,8 +52,8 @@ struct LoginView: View {
     // MARK: - Login Form
 
     private var loginForm: some View {
-        VStack(spacing: Theme.spacing.medium) {
-            VStack(spacing: Theme.spacing.small) {
+        VStack(spacing: Theme.spacingMedium) {
+            VStack(spacing: Theme.spacingSmall) {
                 authField(
                     icon: "envelope.fill",
                     placeholder: "Correo electrónico",
@@ -90,8 +90,8 @@ struct LoginView: View {
     // MARK: - Register Form
 
     private var registerForm: some View {
-        VStack(spacing: Theme.spacing.medium) {
-            VStack(spacing: Theme.spacing.small) {
+        VStack(spacing: Theme.spacingMedium) {
+            VStack(spacing: Theme.spacingSmall) {
                 authField(icon: "person.fill", placeholder: "Nombre completo", text: $viewModel.nombre)
                 authField(
                     icon: "envelope.fill",
@@ -157,7 +157,7 @@ struct LoginView: View {
         .frame(maxWidth: .infinity)
         .frame(minHeight: 52)
         .background(Theme.green)
-        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.medium))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
     }
 
     @ViewBuilder
@@ -188,7 +188,7 @@ struct LoginView: View {
         .padding(.horizontal, 14)
         .frame(minHeight: 52)
         .background(Color(.systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.medium))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
     }
 }
 

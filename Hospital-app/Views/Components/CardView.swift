@@ -4,9 +4,9 @@ struct CardModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .padding(Theme.spacing.medium)
+            .padding(Theme.spacingMedium)
             .background(Theme.cardBackground)
-            .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.large))
+            .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusLarge))
             .shadow(color: .black.opacity(0.06), radius: 8, y: 4)
     }
 }

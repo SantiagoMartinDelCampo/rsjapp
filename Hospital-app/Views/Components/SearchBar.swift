@@ -30,7 +30,7 @@ struct SearchBar: View {
         .padding(.horizontal, 14)
         .frame(minHeight: 48)
         .background(Color(.systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.medium))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
     }
 }
 

@@ -9,22 +9,22 @@ struct HomeView: View {
     @State private var showingPriceList = false
 
     private let twoColumns = [
-        GridItem(.flexible(), spacing: Theme.spacing.medium),
-        GridItem(.flexible(), spacing: Theme.spacing.medium)
+        GridItem(.flexible(), spacing: Theme.spacingMedium),
+        GridItem(.flexible(), spacing: Theme.spacingMedium)
     ]
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: Theme.spacing.xlarge) {
+                VStack(spacing: Theme.spacingXLarge) {
                     headerSection
                     statsGrid
                     appointmentsSection
                     quickAccessSection
                     emergencyBanner
                 }
-                .padding(.horizontal, Theme.spacing.medium)
-                .padding(.bottom, Theme.spacing.xlarge)
+                .padding(.horizontal, Theme.spacingMedium)
+                .padding(.bottom, Theme.spacingXLarge)
             }
             .background(Color(.systemGroupedBackground))
             .navigationBarTitleDisplayMode(.inline)
@@ -61,13 +61,13 @@ struct HomeView: View {
                 .foregroundStyle(Theme.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, Theme.spacing.medium)
+        .padding(.top, Theme.spacingMedium)
     }
 
     // MARK: - Stats Grid
 
     private var statsGrid: some View {
-        LazyVGrid(columns: twoColumns, spacing: Theme.spacing.medium) {
+        LazyVGrid(columns: twoColumns, spacing: Theme.spacingMedium) {
             ForEach(viewModel.quickStats, id: \.title) { stat in
                 StatCard(icon: stat.icon, value: stat.value, label: stat.title)
             }
@@ -77,7 +77,7 @@ struct HomeView: View {
     // MARK: - Appointments
 
     private var appointmentsSection: some View {
-        VStack(alignment: .leading, spacing: Theme.spacing.medium) {
+        VStack(alignment: .leading, spacing: Theme.spacingMedium) {
             Text("Próximas Citas")
                 .font(.title2.bold())
                 .foregroundStyle(Theme.textPrimary)
@@ -94,7 +94,7 @@ struct HomeView: View {
     }
 
     private var emptyAppointmentsCard: some View {
-        VStack(spacing: Theme.spacing.medium) {
+        VStack(spacing: Theme.spacingMedium) {
             Image(systemName: "calendar")
                 .font(.system(size: 36))
                 .foregroundStyle(Theme.textSecondary)
@@ -112,7 +112,7 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: 48)
                     .background(Theme.green)
-                    .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.medium))
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
             }
             .accessibilityHint("Abre la pantalla para agendar una nueva cita médica")
         }
@@ -122,13 +122,13 @@ struct HomeView: View {
     // MARK: - Quick Access
 
     private var quickAccessSection: some View {
-        VStack(alignment: .leading, spacing: Theme.spacing.medium) {
+        VStack(alignment: .leading, spacing: Theme.spacingMedium) {
             Text("Acceso Rápido")
                 .font(.title2.bold())
                 .foregroundStyle(Theme.textPrimary)
                 .accessibilityAddTraits(.isHeader)
 
-            LazyVGrid(columns: twoColumns, spacing: Theme.spacing.medium) {
+            LazyVGrid(columns: twoColumns, spacing: Theme.spacingMedium) {
                 QuickAccessButton(title: "Agendar Cita", icon: "calendar.badge.plus") {
                     showingNewAppointment = true
                 }
@@ -161,7 +161,7 @@ struct HomeView: View {
     }
 
     private var emergencyBannerContent: some View {
-        HStack(spacing: Theme.spacing.medium) {
+        HStack(spacing: Theme.spacingMedium) {
             Image(systemName: "phone.fill")
                 .font(.title2)
                 .foregroundStyle(.white)
@@ -185,9 +185,9 @@ struct HomeView: View {
                 .font(.body.bold())
                 .foregroundStyle(.white.opacity(0.7))
         }
-        .padding(Theme.spacing.medium)
+        .padding(Theme.spacingMedium)
         .background(Theme.navy)
-        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.large))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusLarge))
     }
 }
 

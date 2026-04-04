@@ -10,7 +10,7 @@ struct DoctorDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.spacing.large) {
+            VStack(spacing: Theme.spacingLarge) {
                 profileHeader
                 Divider()
                 infoSection
@@ -18,8 +18,8 @@ struct DoctorDetailView: View {
                 aboutSection
                 actionButtons
             }
-            .padding(Theme.spacing.medium)
-            .padding(.bottom, Theme.spacing.xlarge)
+            .padding(Theme.spacingMedium)
+            .padding(.bottom, Theme.spacingXLarge)
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle(doctor.nombre)
@@ -49,7 +49,7 @@ struct DoctorDetailView: View {
     // MARK: - Profile Header
 
     private var profileHeader: some View {
-        VStack(spacing: Theme.spacing.medium) {
+        VStack(spacing: Theme.spacingMedium) {
             Text(doctor.initials)
                 .font(.system(size: 32, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
@@ -72,24 +72,24 @@ struct DoctorDetailView: View {
             )
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, Theme.spacing.medium)
+        .padding(.top, Theme.spacingMedium)
     }
 
     // MARK: - Info Section
 
     private var infoSection: some View {
-        VStack(spacing: Theme.spacing.medium) {
+        VStack(spacing: Theme.spacingMedium) {
             infoRow(icon: "mappin.and.ellipse", label: "Sede", value: doctor.sede)
             infoRow(icon: "number.circle", label: "Cédula Profesional", value: doctor.cedula)
         }
-        .padding(Theme.spacing.medium)
+        .padding(Theme.spacingMedium)
         .background(Color(.systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.large))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusLarge))
         .cardShadow()
     }
 
     private func infoRow(icon: String, label: String, value: String) -> some View {
-        HStack(spacing: Theme.spacing.medium) {
+        HStack(spacing: Theme.spacingMedium) {
             Image(systemName: icon)
                 .font(.title3)
                 .foregroundStyle(Theme.navy)
@@ -113,7 +113,7 @@ struct DoctorDetailView: View {
     // MARK: - About Section
 
     private var aboutSection: some View {
-        VStack(alignment: .leading, spacing: Theme.spacing.small) {
+        VStack(alignment: .leading, spacing: Theme.spacingSmall) {
             Text("Acerca del Doctor")
                 .font(Theme.titleFont)
                 .foregroundStyle(Theme.textPrimary)
@@ -125,20 +125,20 @@ struct DoctorDetailView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Theme.spacing.medium)
+        .padding(Theme.spacingMedium)
         .background(Color(.systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.large))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusLarge))
         .cardShadow()
     }
 
     // MARK: - Action Buttons
 
     private var actionButtons: some View {
-        VStack(spacing: Theme.spacing.medium) {
+        VStack(spacing: Theme.spacingMedium) {
             Button {
                 showingAppointmentSheet = true
             } label: {
-                HStack(spacing: Theme.spacing.small) {
+                HStack(spacing: Theme.spacingSmall) {
                     Image(systemName: "calendar.badge.plus")
                     Text("Agendar Cita")
                 }
@@ -147,13 +147,13 @@ struct DoctorDetailView: View {
                 .frame(maxWidth: .infinity)
                 .frame(minHeight: 52)
                 .background(doctor.disponible ? Theme.green : Color(.systemGray4))
-                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.medium))
+                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
             }
             .disabled(!doctor.disponible)
 
             if let phoneURL = URL(string: "tel:3336690700") {
                 Link(destination: phoneURL) {
-                    HStack(spacing: Theme.spacing.small) {
+                    HStack(spacing: Theme.spacingSmall) {
                         Image(systemName: "phone.fill")
                         Text("Llamar al Hospital")
                     }
@@ -162,13 +162,13 @@ struct DoctorDetailView: View {
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: 52)
                     .background(
-                        RoundedRectangle(cornerRadius: Theme.cornerRadius.medium)
+                        RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium)
                             .strokeBorder(Theme.navy, lineWidth: 1.5)
                     )
                 }
             }
         }
-        .padding(.top, Theme.spacing.small)
+        .padding(.top, Theme.spacingSmall)
     }
 }
 

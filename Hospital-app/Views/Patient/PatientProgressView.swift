@@ -4,6 +4,8 @@ struct PatientProgressView: View {
 
     @EnvironmentObject private var dataService: HospitalDataService
     @StateObject private var viewModel = PatientViewModel()
+    @Binding var selectedTab: Int
+    @State private var showingAppointments = false
 
     var body: some View {
         NavigationStack {
@@ -19,6 +21,10 @@ struct PatientProgressView: View {
         }
         .onAppear {
             viewModel.record = dataService.patientRecord
+        }
+        .sheet(isPresented: $showingAppointments) {
+            AppointmentListView()
+                .environmentObject(dataService)
         }
     }
 
@@ -201,7 +207,7 @@ struct PatientProgressView: View {
             }
 
             Button {
-                // Switch to appointments tab
+                showingAppointments = true
             } label: {
                 Label("Ver Citas", systemImage: "calendar")
                     .font(.body.bold())
@@ -333,6 +339,6 @@ extension UpdateType: CaseIterable {
 // MARK: - Preview
 
 #Preview {
-    PatientProgressView()
+    PatientProgressView(selectedTab: .constant(3))
         .environmentObject(HospitalDataService())
 }

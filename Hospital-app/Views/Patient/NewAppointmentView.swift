@@ -10,6 +10,15 @@ struct NewAppointmentView: View {
         dataService.especialidades()
     }
 
+    private var availableDoctors: [Doctor] {
+        dataService.doctors.filter { doctor in
+            let matchesSede = doctor.sede == viewModel.selectedSede
+            let matchesEspecialidad = viewModel.selectedEspecialidad.isEmpty
+                || doctor.especialidad == viewModel.selectedEspecialidad
+            return matchesSede && matchesEspecialidad && doctor.disponible
+        }
+    }
+
     private var minimumDate: Date {
         Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date()
     }
@@ -17,15 +26,15 @@ struct NewAppointmentView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: Theme.spacing.large) {
+                VStack(spacing: Theme.spacingLarge) {
                     personalInfoSection
                     locationSection
                     dateSection
                     notesSection
                     submitButton
                 }
-                .padding(.horizontal, Theme.spacing.medium)
-                .padding(.vertical, Theme.spacing.medium)
+                .padding(.horizontal, Theme.spacingMedium)
+                .padding(.vertical, Theme.spacingMedium)
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Nueva Cita")
@@ -44,7 +53,7 @@ struct NewAppointmentView: View {
     // MARK: - Personal Info
 
     private var personalInfoSection: some View {
-        VStack(spacing: Theme.spacing.medium) {
+        VStack(spacing: Theme.spacingMedium) {
             AppointmentSectionHeader(title: "Datos Personales")
 
             AppointmentFormField(
@@ -70,7 +79,7 @@ struct NewAppointmentView: View {
     // MARK: - Location
 
     private var locationSection: some View {
-        VStack(spacing: Theme.spacing.medium) {
+        VStack(spacing: Theme.spacingMedium) {
             AppointmentSectionHeader(title: "Consulta")
 
             VStack(alignment: .leading, spacing: 6) {
@@ -117,9 +126,78 @@ struct NewAppointmentView: View {
                     .padding(.horizontal, 14)
                     .frame(minHeight: 48)
                     .background(Color(.systemGray6))
-                    .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.medium))
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
                 }
                 .accessibilityLabel("Seleccionar especialidad médica")
+                .onChange(of: viewModel.selectedEspecialidad) { _, _ in
+                    viewModel.selectedDoctor = nil
+                }
+                .onChange(of: viewModel.selectedSede) { _, _ in
+                    viewModel.selectedDoctor = nil
+                }
+            }
+
+            if !viewModel.selectedEspecialidad.isEmpty {
+                doctorPickerSection
+            }
+        }
+    }
+
+    // MARK: - Doctor Picker
+
+    private var doctorPickerSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Médico")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Theme.textSecondary)
+
+            if availableDoctors.isEmpty {
+                HStack(spacing: 10) {
+                    Image(systemName: "info.circle")
+                        .foregroundStyle(Theme.textSecondary)
+                    Text("No hay médicos disponibles para esta selección")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                .padding(.horizontal, 14)
+                .frame(minHeight: 48)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color(.systemGray6))
+                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
+            } else {
+                Menu {
+                    ForEach(availableDoctors) { doctor in
+                        Button {
+                            viewModel.selectedDoctor = doctor
+                        } label: {
+                            HStack {
+                                Text(doctor.nombre)
+                                if viewModel.selectedDoctor?.id == doctor.id {
+                                    Image(systemName: "checkmark")
+                                }
+                            }
+                        }
+                    }
+                } label: {
+                    HStack {
+                        Text(viewModel.selectedDoctor?.nombre ?? "Seleccionar médico")
+                            .font(.body)
+                            .foregroundStyle(
+                                viewModel.selectedDoctor == nil
+                                    ? Theme.textSecondary
+                                    : Theme.textPrimary
+                            )
+                        Spacer()
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.caption)
+                            .foregroundStyle(Theme.textSecondary)
+                    }
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 48)
+                    .background(Color(.systemGray6))
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
+                }
+                .accessibilityLabel("Seleccionar médico")
             }
         }
     }
@@ -139,9 +217,9 @@ struct NewAppointmentView: View {
             .datePickerStyle(.graphical)
             .environment(\.locale, Locale(identifier: "es_MX"))
             .tint(Theme.green)
-            .padding(Theme.spacing.small)
+            .padding(Theme.spacingSmall)
             .background(Color(.systemBackground))
-            .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.medium))
+            .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
         }
     }
 
@@ -154,9 +232,9 @@ struct NewAppointmentView: View {
             TextEditor(text: $viewModel.notes)
                 .font(.body)
                 .frame(minHeight: 80)
-                .padding(Theme.spacing.small)
+                .padding(Theme.spacingSmall)
                 .background(Color(.systemGray6))
-                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.medium))
+                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
                 .scrollContentBackground(.hidden)
         }
     }
@@ -181,7 +259,7 @@ struct NewAppointmentView: View {
                 .frame(maxWidth: .infinity)
                 .frame(minHeight: 52)
                 .background(viewModel.isValid ? Theme.green : Color(.systemGray4))
-                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.medium))
+                .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
         }
         .disabled(!viewModel.isValid)
         .accessibilityHint(
@@ -189,7 +267,7 @@ struct NewAppointmentView: View {
                 ? "Envía la solicitud de cita"
                 : "Completa los campos requeridos para agendar"
         )
-        .padding(.bottom, Theme.spacing.medium)
+        .padding(.bottom, Theme.spacingMedium)
     }
 }
 
@@ -228,7 +306,7 @@ struct AppointmentFormField: View {
         .padding(.horizontal, 14)
         .frame(minHeight: 52)
         .background(Color(.systemGray6))
-        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadius.medium))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium))
     }
 }
 

@@ -31,26 +31,12 @@ enum Theme {
     static let spacingLarge: CGFloat = 24
     static let spacingXLarge: CGFloat = 32
 
-    enum spacing {
-        static let small: CGFloat = 8
-        static let medium: CGFloat = 16
-        static let large: CGFloat = 24
-        static let xlarge: CGFloat = 32
-    }
-
     // MARK: - Corner Radius
 
     static let cornerRadiusSmall: CGFloat = 8
     static let cornerRadiusMedium: CGFloat = 12
     static let cornerRadiusLarge: CGFloat = 16
     static let cornerRadiusXLarge: CGFloat = 24
-
-    enum cornerRadius {
-        static let small: CGFloat = 8
-        static let medium: CGFloat = 12
-        static let large: CGFloat = 16
-        static let xlarge: CGFloat = 24
-    }
 
     // MARK: - Shadow
 
